@@ -201,7 +201,6 @@ const photos = [
   "muster.jpg",
   "muster2.jpg",
   "n594.jpg",
-  "open house-edited-SMILE.jpg",
   "open house.jpg",
   "rod classroom.jpg",
   "rod kids.jpg",
