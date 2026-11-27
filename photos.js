@@ -162,7 +162,6 @@ const photos = [
   "IMG_3563.jpg",
   "IMG_3564.jpg",
   "IMG_3817.jpg",
-  "LRFD.jpg",
   "Low08.jpg",
   "Low09.jpg",
   "Low10.jpg",
