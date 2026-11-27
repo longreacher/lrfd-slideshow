@@ -133,7 +133,6 @@ const photos = [
   "DSC_0360.jpg",
   "DSC_0363.jpg",
   "DSC_0386.jpg",
-  "December 2010 026.jpg",
   "FB_IMG_13864329750706924.jpg",
   "FB_IMG_1556150375229.jpg",
   "Fall 09 082-SMILE.jpg",
