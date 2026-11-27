@@ -109,7 +109,6 @@ const photos = [
   "79218954_2822008801191942_8009665698353643520_n.jpg",
   "8.jpg",
   "80498199_2822003237859165_9076707858703187968_n.jpg",
-  "Chief Bud & plaque.jpg",
   "Chief Bud _ plaque.jpg",
   "Controlled Burn 007.jpg",
   "Controlled Burn 011.jpg",
