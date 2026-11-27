@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LRFD Photo Slideshow</title>
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #111;
+}
+
+#slideshow {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: #111;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+</style>
+</head>
+
+<body>
+
+<div id="slideshow">
+    <img id="slide1" class="slide" alt="">
+    <img id="slide2" class="slide" alt="">
+</div>
+
+<script>
+
+const DISPLAY_TIME = 6000;
+
+const photos = [
+"10001546_675442942515216_1131759373_n.jpg",
+"100_0018.jpg",
+"100_0146.jpg",
+"100_0366.jpg",
+"100_0369-1.jpg",
+"100_0370.jpg",
+"100_0421-1.jpg",
+"100_0596.jpg",
+"100_0601.jpg",
+"100_0603.jpg",
+"100_0628.jpg",
+"100_0629.jpg",
+"100_0883.jpg",
+"100_1021.jpg",
+"100_1026.jpg",
+"100_1193.jpg",
+"100_1214.jpg",
+"100_1247.jpg",
+"100_1248.jpg",
+"100_1255.jpg",
+"100_1274.jpg",
+"100_1290.jpg",
+"100_1309.jpg",
+"100_1312.jpg",
+"100_1313.jpg",
+"100_1319.jpg",
+"100_1408.jpg",
+"100_1562.jpg",
+"100_1565.jpg",
+"100_1590.jpg",
+"100_1638.jpg",
+"100_1639.jpg",
+"100_1661.jpg",
+"10362624_714806075245569_5643306305040518834_n.jpg",
+"10367582_830218507037658_5888378235327083345_n.jpg",
+"10396297_830105893715586_65055951282047860_n.jpg",
+"10410762_830106163715559_3652738443088069040_n.jpg",
+"10443603_733490613377115_7202359713497900169_n.jpg",
+"10464030_722310661161777_3407856649971947756_n.jpg",
+"10553503_830218383704337_1232258958630086044_n.jpg",
+"10658709_799747556751420_3683243361505490399_o.jpg",
+"10658747_799747560084753_5377142577796895300_o.jpg",
+"10734035_799747560084753_5377142577796895300_n.jpg",
+"10806442_10204631218195977_3140647072355286316_n.jpg",
+"10846274_830217517037757_8898510153507930879_n.jpg",
+"10850127_830217300371112_380256107823811651_n.jpg",
+"116879272_3400935433299273_3408242789248925965_n.jpg",
+"122666190_3660995567293257_6060831296637382943_n.jpg",
+"122785937_3660995887293225_884008350015929036_n.jpg",
+"1377984_799747553418087_8093365600186374104_n.jpg",
+"1511452_813019628757546_7172359857946598512_o.jpg",
+"1621767_671735672885943_2110013552_n.jpg",
+"165925744_4077353278990815_6302879105432480655_n.jpg",
+"1921043_799747553418087_8093365600186374104_o.jpg",
+"195142387_4274963662563108_3078270991802554757_n.jpg",
+"196059670_4274963719229769_3629874073479423820_n.jpg",
+"1979738_813019628757546_7172359857946598512_n.jpg",
+"1n.jpg",
+"2011 030.jpg",
+"2011 039.jpg",
+"2011 040.jpg",
+"20180807_201255.jpg",
+"218379157_4446352205424252_8667276769957935873_n.jpg",
+"219198128_4455380267854779_2844370075210213105_n.jpg",
+"223643_10150338757811458_676566457_9773990_1735907.jpg",
+"223643_10150338757811458_676566457_9773990_1735907_n.jpg",
+"225749800_4429715640421242_27338389083618081_n.jpg",
+"227188481_4446352315424241_1892052059888395489_n.jpg",
+"229332816_4451312328261573_9104317686323392965_n.jpg",
+"235.jpg",
+"2885174.jpg",
+"293310_10150338754011458_676566457_9773941_816493_.jpg",
+"293310_10150338754011458_676566457_9773941_816493_n.jpg",
+"29610505.jpg",
+"33465561.jpg",
+"37858598_1991709547555209_3837684262593626112_o.jpg",
+"379179_10151403044600708_231721653_n.jpg",
+"38071440_1991714347554729_3800529166235860992_n.jpg",
+"38124119_1991710414221789_7480252060760276992_n.jpg",
+"38139484_1991709360888561_1755291629943521280_o.jpg",
+"38190301_1991709747555189_2615245473895677952_o.jpg",
+"38238160_1991712827554881_6941251145629171712_n.jpg",
+"4.jpg",
+"43830036.jpg",
+"472548227_9235876039805154_2182251739862315592_n.jpg",
+"480533793_1035817058587551_6494487076380019080_n.jpg",
+"480776287_1035816695254254_4569495121561012713_n.jpg",
+"481534390_1049955327173724_351071292074918921_n.jpg",
+"481919645_9569057746486980_3550444999110931805_n.jpg",
+"482001885_9569057739820314_5438296436325687160_n.jpg",
+"482054181_1049955227173734_4718532857537265987_n.jpg",
+"482065454_1049955257173731_6127920908134950865_n.jpg",
+"483364125_1053183670184223_5745795587565482345_n.jpg",
+"484881826_1059176566251600_3290391094969214813_n.jpg",
+"487065995_9697103027015784_6561261924558505242_n.jpg",
+"497489048_1100102578825665_1591788883175770315_n.jpg",
+"537082_10151403154690708_1971165381_n.jpg",
+"65724781_2502961643096661_3772378653497753600_n.jpg",
+"65867_10151403081855708_1546219361_n.jpg",
+"65908268_2503035523089273_9150033412986241024_n.jpg",
+"69623_10151403160065708_582486582_n.jpg",
+"72709857_2705250052867818_2534185186023702528_n.jpg",
+"73137668_2707237156002441_3737775283109888000_n.jpg",
+"790 Route 845 Fire 012.jpg",
+"790 Route 845 Fire 016.jpg",
+"790 Route 845 Fire 021.jpg",
+"790 Route 845 Fire 025.jpg",
+"790 Route 845 Fire 026.jpg",
+"790 Route 845 Fire 030.jpg",
+"790 Route 845 Fire 031.jpg",
+"79218954_2822008801191942_8009665698353643520_n.jpg",
+"8.jpg",
+"80498199_2822003237859165_9076707858703187968_n.jpg",
+"Chief Bud & plaque.jpg",
+"Chief Bud _ plaque.jpg",
+"Controlled Burn 007.jpg",
+"Controlled Burn 011.jpg",
+"DSC00218.jpg",
+"DSC00219.jpg",
+"DSCN0867.jpg",
+"DSCN0870b.jpg",
+"DSC_0004_4.jpg",
+"DSC_0010_2-SMILE.jpg",
+"DSC_0083.jpg",
+"DSC_0088.jpg",
+"DSC_0091.jpg",
+"DSC_0296.jpg",
+"DSC_0302.jpg",
+"DSC_0303.jpg",
+"DSC_0308.jpg",
+"DSC_0311.jpg",
+"DSC_0335.jpg",
+"DSC_0345.jpg",
+"DSC_0355.jpg",
+"DSC_0356.jpg",
+"DSC_0360.jpg",
+"DSC_0363.jpg",
+"DSC_0386.jpg",
+"December 2010 026.jpg",
+"FB_IMG_13864329750706924.jpg",
+"FB_IMG_1556150375229.jpg",
+"Fall 09 082-SMILE.jpg",
+"Fall 09 086.jpg",
+"Fall 2009 121.jpg",
+"IMG_0003.jpg",
+"IMG_0609.jpg",
+"IMG_0873.jpg",
+"IMG_0874.jpg",
+"IMG_0875.jpg",
+"IMG_0876.jpg",
+"IMG_1116.jpg",
+"IMG_20140121_205834.jpg",
+"IMG_2076.jpg",
+"IMG_2081.jpg",
+"IMG_2199.jpg",
+"IMG_2212.jpg",
+"IMG_2497.jpg",
+"IMG_2506.jpg",
+"IMG_2571.jpg",
+"IMG_2588.jpg",
+"IMG_2636.jpg",
+"IMG_3254.jpg",
+"IMG_3316.jpg",
+"IMG_3318.jpg",
+"IMG_3563.jpg",
+"IMG_3564.jpg",
+"IMG_3817.jpg",
+"LRFD.jpg",
+"Low08.jpg",
+"Low09.jpg",
+"Low10.jpg",
+"MAR 24TH 2009 5282.jpg",
+"November 22nd 2011 Presentations 015.jpg",
+"P1062939.jpg",
+"September 2012 036.jpg",
+"September 2012 041.jpg",
+"September 2012 044.jpg",
+"September 2012 053.jpg",
+"September 2012 056.jpg",
+"September 2012 057.jpg",
+"The Group.jpg",
+"Upham Muster 2010 050.jpg",
+"Upham Muster 2010 051.jpg",
+"Upham Muster 2010 063.jpg",
+"Upham Muster 2010 064.jpg",
+"Upham Muster 2010 137.jpg",
+"Upham Muster 2010 196.jpg",
+"Upham Muster 2010 255.jpg",
+"Whittaker House.jpg",
+"att.EN5oPXCN7ohzf7F_AbQy5PKogjy5nuzO5z-APcHwYh8.jpg",
+"briggs.jpg",
+"controlled burn.jpg",
+"controlled burnb.jpg",
+"curtis.jpg",
+"fire prevention 2011.jpg",
+"gearup.jpg",
+"holderville burn.jpg",
+"img433.jpg",
+"low11.jpg",
+"low12.jpg",
+"lrfd rememb.jpg",
+"lukematthew.jpg",
+"mfca.jpg",
+"muster 2010 005.jpg",
+"muster.jpg",
+"muster2.jpg",
+"n594.jpg",
+"open house-edited-SMILE.jpg",
+"open house.jpg",
+"rod classroom.jpg",
+"rod kids.jpg",
+"roofoperations.jpg",
+"scan0004.jpg",
+"scan0005.jpg",
+"scan0006.jpg",
+"scan0007.jpg",
+"scan0008.jpg",
+"scott.jpg",
+"station.jpg",
+"vent.jpg",
+"wet hose.jpg"
+];
+
+// Fisher-Yates shuffle
+function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+}
+
+shuffle(photos);
+
+let position = 0;
+let currentSlide = 0;
+
+const slides = [
+    document.getElementById("slide1"),
+    document.getElementById("slide2")
+];
+
+function photoURL(filename) {
+    return encodeURI(filename);
+}
+
+function startSlideshow() {
+
+    slides[0].src = photoURL(photos[0]);
+
+    slides[0].onload = function() {
+        slides[0].classList.add("active");
+    };
+
+    position = 1;
+
+    // Preload next image
+    const preload = new Image();
+    preload.src = photoURL(photos[position]);
+
+    setInterval(nextPhoto, DISPLAY_TIME);
+}
+
+function nextPhoto() {
+
+    const nextSlide = currentSlide === 0 ? 1 : 0;
+
+    slides[nextSlide].src = photoURL(photos[position]);
+
+    slides[nextSlide].onload = function() {
+
+        slides[nextSlide].classList.add("active");
+        slides[currentSlide].classList.remove("active");
+
+        currentSlide = nextSlide;
+        position++;
+
+        if (position >= photos.length) {
+            shuffle(photos);
+            position = 0;
+        }
+
+        // Preload next photo
+        const preload = new Image();
+        preload.src = photoURL(photos[position]);
+    };
+}
+
+startSlideshow();
+
+</script>
+
+</body>
+</html>
