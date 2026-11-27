@@ -1,0 +1,54 @@
+name: Update Photo List
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-photo-list:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Generate photos.js
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+
+          extensions = {".jpg", ".jpeg", ".png", ".webp"}
+
+          photos = sorted(
+              p.name
+              for p in Path(".").iterdir()
+              if p.is_file() and p.suffix.lower() in extensions
+          )
+
+          with open("photos.js", "w", encoding="utf-8") as f:
+              f.write("const photos = ")
+              json.dump(photos, f, ensure_ascii=False, indent=2)
+              f.write(";\n")
+
+          print(f"Found {len(photos)} photos.")
+          PY
+
+      - name: Commit updated photo list
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add photos.js
+
+          if git diff --cached --quiet; then
+            echo "Photo list is already up to date."
+          else
+            git commit -m "Automatically update slideshow photo list"
+            git push
+          fi
